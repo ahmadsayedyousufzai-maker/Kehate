@@ -1,0 +1,16 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The app is committed as a zip archive, so the build unpacks it:
+#   dist/ - the static site that gets published
+#   app/  - the function source and its npm dependencies (not published)
+[build]
+  command = """
+    unzip -q -o KEHATE_PRO_v3.13_CASH_CAPITAL_FIXED.zip -d dist -x 'netlify/*' netlify.toml package.json '*.txt' && \
+    unzip -q -o KEHATE_PRO_v3.13_CASH_CAPITAL_FIXED.zip 'netlify/*' package.json -d app && \
+    npm install --prefix app
+  """
+  publish = "dist"
+  functions = "app/netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
